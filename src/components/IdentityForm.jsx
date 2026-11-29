@@ -41,7 +41,7 @@ export default function IdentityForm({ onSaved }) {
     setBusy(true)
     setError('')
     try {
-      await saveAnswer(user, profile, 'identity', data)
+      await saveAnswer(user, 'identity', data)
       onSaved()
     } catch (err) {
       console.error(err)

@@ -37,10 +37,12 @@ pour s'ouvrir comme une appli.
 
 ## Google Sheet (optionnel)
 
-Les réponses aux questionnaires sont enregistrées dans Firestore (`users/{uid}`) et peuvent
-aussi être recopiées dans un Google Sheet (une ligne par personne, mise à jour à chaque modification) :
+Les réponses aux questionnaires sont enregistrées dans Firestore (`users/{uid}`) et recopiées dans
+[le Google Sheet](https://docs.google.com/spreadsheets/d/1YEIkC_48MH-5UkYVxJR0-Sf9fByBmZU7EN3FLHHU33E/edit) :
+onglet **FORM1** pour « T'es là ? », **FORM2** pour « T'es qui toi ? » (une ligne par personne,
+mise à jour à chaque modification, retrouvée grâce à la colonne `UID`).
 
-1. Crée un Google Sheet, puis **Extensions > Apps Script**
+1. Dans le Google Sheet : **Extensions > Apps Script**
 2. Remplace le contenu de `Code.gs` par celui de [`apps-script/Code.gs`](apps-script/Code.gs), puis enregistre
 3. **Déployer > Nouveau déploiement** > type **Application Web** :
    - Exécuter en tant que : **Moi**
@@ -49,8 +51,12 @@ aussi être recopiées dans un Google Sheet (une ligne par personne, mise à jou
 4. Copie l'URL de l'application Web (`https://script.google.com/macros/s/…/exec`) dans
    `VITE_GSHEET_URL` (`.env.local` + variable GitHub, cf. plus bas)
 
-L'onglet « Réponses » est créé automatiquement à la première réponse.
+Les colonnes sont retrouvées par leur nom en ligne 1 (`UID`, `Email`, `Compte`, `Présent ?`, `Prénom`,
+`Nom`, `Surnom`, `Signe astro`, `Mis à jour le`) ; celles qui manquent sont ajoutées automatiquement.
 Seules les réponses enregistrées après la mise en place sont recopiées.
+
+> Si tu modifies le script plus tard : **Déployer > Gérer les déploiements > ✏️ > Version : Nouvelle version**
+> (l'URL reste la même).
 
 ## Développement
 

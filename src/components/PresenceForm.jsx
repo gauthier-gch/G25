@@ -7,7 +7,7 @@ import { saveAnswer } from '../saveAnswer'
 const FLEE_DISTANCE = 30
 
 export default function PresenceForm({ onSaved }) {
-  const { user, profile } = useAuth()
+  const { user } = useAuth()
   const cardRef = useRef(null)
   const poopRef = useRef(null)
   const lastFlee = useRef(0)
@@ -63,7 +63,7 @@ export default function PresenceForm({ onSaved }) {
     setBusy(true)
     setError('')
     try {
-      await saveAnswer(user, profile, 'presence', { answer })
+      await saveAnswer(user, 'presence', { answer })
       onSaved()
     } catch (err) {
       console.error(err)
