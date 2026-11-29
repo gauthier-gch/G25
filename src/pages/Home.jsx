@@ -3,8 +3,10 @@ import Countdown from '../components/Countdown'
 import { LOGO } from '../logo'
 
 export default function Home() {
-  const { user } = useAuth()
-  const firstName = user.displayName?.split(' ')[0]
+  const { user, profile } = useAuth()
+  // Surnom renseigné dans « T'es qui toi ? », sinon prénom
+  const firstName =
+    profile?.identity?.nickname || profile?.identity?.firstName || user.displayName?.split(' ')[0]
 
   return (
     <section className="home">
