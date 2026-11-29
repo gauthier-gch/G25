@@ -31,6 +31,7 @@ jobs:
           VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_GSHEET_URL: ${{ vars.VITE_GSHEET_URL }}
       # GitHub Pages renvoie 404.html pour les URL inconnues (ex. /g25/tombola) :
       # on y met l'appli pour que le routeur prenne le relais
       - run: cp dist/index.html dist/404.html

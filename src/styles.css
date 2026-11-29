@@ -141,7 +141,25 @@ button { font: inherit; cursor: pointer; touch-action: manipulation; }
   text-decoration: none;
   transition: background 0.15s;
 }
-.tab-emoji { font-size: 1.45rem; line-height: 1; transition: transform 0.15s; }
+.tab-emoji { position: relative; font-size: 1.45rem; line-height: 1; transition: transform 0.15s; }
+.tab-badge {
+  position: absolute;
+  top: -2px;
+  right: -5px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #f03e3e;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .tab-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: clamp(0.55rem, 2.5vw, 0.66rem); font-weight: 700; letter-spacing: -0.3px; }
 .tabbar a.active { background: var(--yellow); }
 .tabbar a.active .tab-emoji { transform: translateY(-2px) scale(1.12); }
@@ -484,3 +502,82 @@ button { font: inherit; cursor: pointer; touch-action: manipulation; }
 
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes pop-in { from { opacity: 0; transform: scale(0.92); } }
+
+/* ---------- Questionnaires ---------- */
+.q-pills { display: flex; flex-direction: column; gap: 14px; }
+.q-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 3px solid var(--maroon);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--maroon);
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.q-pill:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--maroon); }
+.q-pill.todo { background: #ffe3e3; }
+.q-pill.done { background: #d3f9d8; }
+.q-pill-emoji { font-size: 1.6rem; line-height: 1; }
+.q-pill-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.q-pill-text b {
+  font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.q-pill-text small { font-size: 0.85rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.q-pill.todo small { color: #c92a2a; font-weight: 800; }
+.q-pill-chevron { font-size: 2rem; font-weight: 800; line-height: 1; color: var(--maroon); }
+
+.q-back {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 6px 0;
+  color: var(--maroon);
+  font-weight: 800;
+  text-decoration: none;
+}
+.q-back + h1 { margin-top: 4px; }
+
+.q-question { margin: 0; font-weight: 800; font-size: 1.1rem; }
+.q-hint { margin: -6px 0 0; font-style: italic; font-size: 0.92rem; opacity: 0.8; }
+
+.presence { position: relative; overflow: hidden; gap: 14px; }
+.presence-options { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.presence-option { color: var(--ink); line-height: 1.25; }
+.presence-option.yes { background: #8ce99a; }
+.presence-option.maybe { background: #ffc078; }
+.presence-option.poop { background: #ff8787; }
+.poop-slot { min-height: 52px; }
+.presence-option.poop.fled {
+  position: absolute;
+  z-index: 2;
+  width: auto;
+  max-width: calc(100% - 16px);
+  transition: left 0.18s ease-out, top 0.18s ease-out;
+}
+
+.q-form { gap: 16px; }
+.q-form label { display: flex; flex-direction: column; gap: 8px; }
+.q-form input, .q-form select {
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 2px solid var(--maroon);
+  border-radius: 14px;
+  font: inherit;
+  font-size: 16px; /* évite le zoom automatique sur iPhone */
+  color: var(--ink);
+  background: #fff;
+}
+.q-form select { appearance: none; -webkit-appearance: none; padding-right: 40px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%237a2e2a' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+}
+.q-form input:focus, .q-form select:focus { outline: 3px solid var(--yellow); }
+.q-form input::placeholder { color: #a08c8a; }
+
+.q-saved { align-items: center; text-align: center; padding: 28px 18px 18px; }
+.q-saved-emoji { font-size: 3.4rem; line-height: 1; animation: pop-in 0.3s ease-out; }
+.q-saved p { margin: 0 0 6px; font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--maroon); }
